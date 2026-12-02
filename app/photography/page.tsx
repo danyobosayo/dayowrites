@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import SiteImage from "../components/site-image";
 import Header from "../components/header";
 import Gallery from "../components/gallery";
 import { albums, getAlbumPhotos } from "./albums";
@@ -32,7 +32,7 @@ function page() {
             >
               <div className="relative w-24 h-24 shrink-0 bg-[#efe9e1]">
                 {cover && (
-                  <Image
+                  <SiteImage
                     src={cover}
                     alt=""
                     fill

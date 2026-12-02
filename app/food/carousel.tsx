@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import Image from "next/image";
+import SiteImage from "../components/site-image";
 
 type Caption = {
   name?: string;
@@ -62,7 +62,7 @@ function DishCarousel({ photos, captions, place, onIndexChange }: Props) {
               key={src}
               className="relative w-full shrink-0 snap-start aspect-[4/5]"
             >
-              <Image
+              <SiteImage
                 src={src}
                 alt={
                   captions[i]?.name
