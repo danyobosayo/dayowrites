@@ -59,11 +59,13 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
           </p>
         </div>
       </div>
-      <Analytics
-        beforeSend={(event) =>
-          new URL(event.url).pathname.startsWith("/trips") ? null : event
-        }
-      />
+      {process.env.NEXT_PUBLIC_DAYOWRITES_HOSTING !== "air" && (
+        <Analytics
+          beforeSend={(event) =>
+            new URL(event.url).pathname.startsWith("/trips") ? null : event
+          }
+        />
+      )}
     </>
   );
 }

@@ -1,17 +1,17 @@
-import Image from "next/image";
+import SiteImage from "./components/site-image";
 
 export default function Home() {
   return (
     <div className="flex overflow-scroll scrollbar-hide flex-col gap-4">
       <div>
         <div className="flex justify-center pt-4 pb-8">
-          <Image
+          <SiteImage
             src="/assets/child.jpeg"
             height={4032}
             width={3024}
             alt="Daniel Kim as a child"
             className="border-hover border-2 w-[400px]"
-          ></Image>
+          ></SiteImage>
         </div>
         <p>Hello and welcome!</p>
         <p>

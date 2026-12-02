@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import SiteImage from "./site-image";
 
 interface props {
   photos: string[];
@@ -21,7 +21,7 @@ function gallery({ photos, emptyMessage }: props) {
           key={src}
           className="relative aspect-square border-2 border-hover bg-[#efe9e1]"
         >
-          <Image
+          <SiteImage
             src={src}
             alt=""
             fill
