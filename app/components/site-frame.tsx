@@ -1,15 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Waves } from "lucide-react";
 import { Analytics } from "@vercel/analytics/next";
 
 export default function SiteFrame({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  // Trip invitations and list activity stay out of site analytics.
-  if (pathname === "/trips" || pathname.startsWith("/trips/"))
-    return <>{children}</>;
   return (
     <>
       <div className="flex flex-col text-center gap-3 py-8 w-full">
@@ -30,9 +25,6 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
           </h3>
           <h3 className="hover:text-darktext">
             <Link href="/food">food</Link>
-          </h3>
-          <h3 className="hover:text-darktext">
-            <Link href="/trips">trips</Link>
           </h3>
           <h3 className="hover:text-darktext">
             <Link href="/myself">myself</Link>
@@ -59,11 +51,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
           </p>
         </div>
       </div>
-      <Analytics
-        beforeSend={(event) =>
-          new URL(event.url).pathname.startsWith("/trips") ? null : event
-        }
-      />
+      <Analytics />
     </>
   );
 }
